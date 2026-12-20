@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.mail import send_mail
 from django.db import transaction
 from django.template.loader import render_to_string
+from django.utils.translation import gettext as _
 
 from catalog.models import Book
 
@@ -32,7 +33,7 @@ def create_order(form, cart, user=None):
             # блокуємо рядок книги, щоб два покупці одночасно не купили останню
             book = Book.objects.select_for_update().get(pk=item["book"].pk)
             if book.stock < item["quantity"]:
-                raise NotEnoughStock(f'Not enough "{book.title}" in stock')
+                raise NotEnoughStock(_('Not enough "%(title)s" in stock') % {"title": book.title})
 
             OrderItem.objects.create(
                 order=order,

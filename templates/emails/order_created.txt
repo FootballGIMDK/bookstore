@@ -1,11 +1,11 @@
-Hello, {{ order.first_name }}!
+{% load i18n %}{% blocktranslate with name=order.first_name %}Hello, {{ name }}!{% endblocktranslate %}
 
-Your order #{{ order.id }} was created.
+{% blocktranslate with id=order.id %}Your order #{{ id }} was created.{% endblocktranslate %}
 
-{% for item in order.items.all %}- {{ item.book.title }} x {{ item.quantity }} = {{ item.get_cost }} грн
+{% for item in order.items.all %}- {{ item.book.title }} x {{ item.quantity }} = {{ item.get_cost }} {% translate "UAH" %}
 {% endfor %}
-Total: {{ order.get_total_price }} грн
+{% translate "Total" %}: {{ order.get_total_price }} {% translate "UAH" %}
 
-Delivery address: {{ order.address }}
+{% translate "Delivery address" %}: {{ order.address }}
 
-Thank you for shopping in Bookstore!
+{% translate "Thank you for shopping in Bookstore!" %}

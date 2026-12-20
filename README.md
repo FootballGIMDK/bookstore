@@ -67,6 +67,32 @@ docker compose exec web python manage.py loaddata fixtures/catalog.json
 
 Для оплати треба тестові ключі Stripe у `.env` (`STRIPE_SECRET_KEY`), тестова картка `4242 4242 4242 4242`.
 
+## ДЗ 24. Тестування та інтернаціоналізація
+
+- дві мови: українська (за замовчуванням) і англійська, перемикач мови в navbar
+- перекладені моделі (`verbose_name`), шаблони (`{% translate %}`), форми і повідомлення,
+  файли `locale/uk/LC_MESSAGES/django.po` і `.mo`
+- 3 async views з async запитами до БД (`catalog/async_views.py`):
+  `/stats/`, `/api/search/?q=...`, `/api/books/<id>/availability/`
+- тести на pytest-django в папці `tests/`: 50 unit тестів (моделі, форми, кошик, views, сервіси)
+  і 19 integration тестів (`tests/test_flows.py`, сценарії користувача)
+- фікстури через factory-boy (`tests/factories.py`), Stripe і email замокані
+- coverage 95%
+
+```bash
+pip install -r requirements-dev.txt
+pytest                      # всі тести
+pytest -m integration       # тільки integration
+pytest --cov --cov-report=html
+```
+
+Оновити переклади (потрібен gettext):
+
+```bash
+python manage.py makemessages -l uk -l en --ignore=.venv
+python manage.py compilemessages --ignore=.venv
+```
+
 ## Запуск
 
 ```bash

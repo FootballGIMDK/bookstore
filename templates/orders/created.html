@@ -1,21 +1,22 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Order #{{ order.id }} - Bookstore{% endblock %}
+{% block title %}{% translate "Order" %} #{{ order.id }} - Bookstore{% endblock %}
 
 {% block content %}
-<h2>Order #{{ order.id }}</h2>
-<p>Thank you, {{ order.first_name }}! We sent the details to {{ order.email }}.</p>
-<p>Status: <span class="badge bg-info">{{ order.get_status_display }}</span></p>
+<h2>{% translate "Order" %} #{{ order.id }}</h2>
+<p>{% blocktranslate with name=order.first_name email=order.email %}Thank you, {{ name }}! We sent the details to {{ email }}.{% endblocktranslate %}</p>
+<p>{% translate "Status" %}: <span class="badge bg-info">{{ order.get_status_display }}</span></p>
 
 <ul class="list-group mb-3">
     {% for item in order.items.all %}
         <li class="list-group-item d-flex justify-content-between">
             <span>{{ item.book.title }} x {{ item.quantity }}</span>
-            <span>{{ item.get_cost }} грн</span>
+            <span>{{ item.get_cost }} {% translate "UAH" %}</span>
         </li>
     {% endfor %}
     <li class="list-group-item d-flex justify-content-between">
-        <strong>Total</strong><strong>{{ order.get_total_price }} грн</strong>
+        <strong>{% translate "Total" %}</strong><strong>{{ order.get_total_price }} {% translate "UAH" %}</strong>
     </li>
 </ul>
 
@@ -23,10 +24,10 @@
     {% if stripe_enabled %}
         <form action="{% url 'orders:payment_start' order.id %}" method="post">
             {% csrf_token %}
-            <button type="submit" class="btn btn-primary">Pay by card (Stripe)</button>
+            <button type="submit" class="btn btn-primary">{% translate "Pay by card (Stripe)" %}</button>
         </form>
     {% else %}
-        <p class="text-muted">Online payment is not configured. We will contact you.</p>
+        <p class="text-muted">{% translate "Online payment is not configured. We will contact you." %}</p>
     {% endif %}
 {% endif %}
 {% endblock %}

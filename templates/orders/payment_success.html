@@ -1,14 +1,15 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Payment - Bookstore{% endblock %}
+{% block title %}{% translate "Payment" %} - Bookstore{% endblock %}
 
 {% block content %}
 {% if order.is_paid %}
-    <h2>Payment successful</h2>
-    <p>Order #{{ order.id }} is paid. Thank you!</p>
+    <h2>{% translate "Payment successful" %}</h2>
+    <p>{% blocktranslate with id=order.id %}Order #{{ id }} is paid. Thank you!{% endblocktranslate %}</p>
 {% else %}
-    <h2>Payment is processing</h2>
-    <p>We are waiting for confirmation from the bank for order #{{ order.id }}.</p>
+    <h2>{% translate "Payment is processing" %}</h2>
+    <p>{% blocktranslate with id=order.id %}We are waiting for confirmation from the bank for order #{{ id }}.{% endblocktranslate %}</p>
 {% endif %}
-<a href="{% url 'catalog:book_list' %}" class="btn btn-primary">Back to books</a>
+<a href="{% url 'catalog:book_list' %}" class="btn btn-primary">{% translate "Back to books" %}</a>
 {% endblock %}

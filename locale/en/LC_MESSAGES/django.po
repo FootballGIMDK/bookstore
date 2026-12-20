@@ -1,0 +1,509 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 12:51+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: cart/views.py:22
+msgid "This book is out of stock"
+msgstr ""
+
+#: cart/views.py:33
+#, python-format
+msgid "\"%(title)s\" added to cart"
+msgstr ""
+
+#: catalog/forms.py:26
+msgid "Price must be greater than 0"
+msgstr ""
+
+#: catalog/models.py:7
+msgid "name"
+msgstr ""
+
+#: catalog/models.py:8
+msgid "slug"
+msgstr ""
+
+#: catalog/models.py:12 catalog/models.py:31
+msgid "category"
+msgstr ""
+
+#: catalog/models.py:13
+msgid "categories"
+msgstr ""
+
+#: catalog/models.py:20
+msgid "title"
+msgstr ""
+
+#: catalog/models.py:21
+msgid "author"
+msgstr ""
+
+#: catalog/models.py:22 orders/models.py:58
+msgid "price"
+msgstr ""
+
+#: catalog/models.py:23
+msgid "description"
+msgstr ""
+
+#: catalog/models.py:24
+msgid "stock"
+msgstr ""
+
+#: catalog/models.py:33 orders/models.py:32
+msgid "created at"
+msgstr ""
+
+#: catalog/models.py:37 orders/models.py:56
+msgid "book"
+msgstr ""
+
+#: catalog/models.py:38
+msgid "books"
+msgstr ""
+
+#: catalog/views.py:83
+msgid "Book was added"
+msgstr ""
+
+#: catalog/views.py:95
+msgid "Book was updated"
+msgstr ""
+
+#: catalog/views.py:107
+msgid "Book was deleted"
+msgstr ""
+
+#: orders/models.py:10
+msgid "New"
+msgstr ""
+
+#: orders/models.py:11
+msgid "Paid"
+msgstr ""
+
+#: orders/models.py:12
+msgid "Shipped"
+msgstr ""
+
+#: orders/models.py:13
+msgid "Canceled"
+msgstr ""
+
+#: orders/models.py:21
+msgid "user"
+msgstr ""
+
+#: orders/models.py:23
+msgid "first name"
+msgstr ""
+
+#: orders/models.py:24
+msgid "last name"
+msgstr ""
+
+#: orders/models.py:25 users/models.py:7
+msgid "email"
+msgstr ""
+
+#: orders/models.py:26 users/models.py:8
+msgid "phone"
+msgstr ""
+
+#: orders/models.py:27 users/models.py:9
+msgid "address"
+msgstr ""
+
+#: orders/models.py:29
+msgid "status"
+msgstr ""
+
+#: orders/models.py:33
+msgid "updated at"
+msgstr ""
+
+#: orders/models.py:37 orders/models.py:53
+msgid "order"
+msgstr ""
+
+#: orders/models.py:38
+msgid "orders"
+msgstr ""
+
+#: orders/models.py:59
+msgid "quantity"
+msgstr ""
+
+#: orders/models.py:62
+msgid "order item"
+msgstr ""
+
+#: orders/models.py:63
+msgid "order items"
+msgstr ""
+
+#: orders/services.py:36
+#, python-format
+msgid "Not enough \"%(title)s\" in stock"
+msgstr ""
+
+#: orders/views.py:27
+msgid "Your cart is empty"
+msgstr ""
+
+#: orders/views.py:86
+msgid "Payment is not configured"
+msgstr ""
+
+#: orders/views.py:97
+msgid "Payment service error, try again later"
+msgstr ""
+
+#: templates/base.html:21 templates/catalog/book_detail.html:9
+#: templates/catalog/book_list.html:4 templates/catalog/book_list.html:47
+#: templates/catalog/stats.html:9 templates/catalog/stats.html:18
+msgid "Books"
+msgstr ""
+
+#: templates/base.html:22 templates/catalog/stats.html:4
+#: templates/catalog/stats.html:7
+msgid "Statistics"
+msgstr ""
+
+#: templates/base.html:24 templates/catalog/book_form.html:4
+#: templates/catalog/book_form.html:9
+msgid "Add book"
+msgstr ""
+
+#: templates/base.html:28 templates/base.html:29
+msgid "Search"
+msgstr ""
+
+#: templates/base.html:33 templates/cart/detail.html:4
+#: templates/cart/detail.html:7
+msgid "Cart"
+msgstr ""
+
+#: templates/base.html:36 templates/orders/my_orders.html:4
+#: templates/orders/my_orders.html:7
+msgid "My orders"
+msgstr ""
+
+#: templates/base.html:41
+msgid "Logout"
+msgstr ""
+
+#: templates/base.html:45 templates/registration/login.html:4
+#: templates/registration/login.html:9 templates/registration/login.html:24
+msgid "Login"
+msgstr ""
+
+#: templates/base.html:46 templates/registration/login.html:25
+#: templates/users/register.html:4 templates/users/register.html:9
+#: templates/users/register.html:21
+msgid "Register"
+msgstr ""
+
+#: templates/cart/detail.html:11
+msgid "Book"
+msgstr ""
+
+#: templates/cart/detail.html:11
+msgid "Price"
+msgstr ""
+
+#: templates/cart/detail.html:11
+msgid "Quantity"
+msgstr ""
+
+#: templates/cart/detail.html:11 templates/cart/detail.html:37
+#: templates/emails/order_created.txt:7 templates/orders/create.html:35
+#: templates/orders/created.html:19
+msgid "Total"
+msgstr ""
+
+#: templates/cart/detail.html:17 templates/cart/detail.html:26
+#: templates/cart/detail.html:37 templates/catalog/book_detail.html:22
+#: templates/catalog/book_detail.html:47 templates/catalog/book_list.html:59
+#: templates/catalog/stats.html:14 templates/emails/order_created.txt:5
+#: templates/emails/order_created.txt:7 templates/orders/create.html:31
+#: templates/orders/create.html:35 templates/orders/created.html:15
+#: templates/orders/created.html:19 templates/orders/my_orders.html:17
+msgid "UAH"
+msgstr ""
+
+#: templates/cart/detail.html:30
+msgid "Remove"
+msgstr ""
+
+#: templates/cart/detail.html:41 templates/orders/create.html:4
+#: templates/orders/create.html:7
+msgid "Checkout"
+msgstr ""
+
+#: templates/cart/detail.html:42
+msgid "Continue shopping"
+msgstr ""
+
+#: templates/cart/detail.html:45
+msgid "Clear cart"
+msgstr ""
+
+#: templates/cart/detail.html:49
+msgid "Cart is empty."
+msgstr ""
+
+#: templates/cart/detail.html:49
+msgid "Go to books"
+msgstr ""
+
+#: templates/catalog/book_confirm_delete.html:4
+#: templates/catalog/book_confirm_delete.html:7
+msgid "Delete book"
+msgstr ""
+
+#: templates/catalog/book_confirm_delete.html:8
+#, python-format
+msgid "Are you sure you want to delete \"%(title)s\"?"
+msgstr ""
+
+#: templates/catalog/book_confirm_delete.html:11
+msgid "Yes, delete"
+msgstr ""
+
+#: templates/catalog/book_confirm_delete.html:12
+#: templates/catalog/book_form.html:23
+msgid "Cancel"
+msgstr ""
+
+#: templates/catalog/book_detail.html:24 templates/catalog/stats.html:10
+msgid "In stock"
+msgstr ""
+
+#: templates/catalog/book_detail.html:28
+msgid "Add to cart"
+msgstr ""
+
+#: templates/catalog/book_detail.html:31 templates/catalog/book_list.html:56
+msgid "Out of stock"
+msgstr ""
+
+#: templates/catalog/book_detail.html:35 templates/catalog/book_form.html:9
+msgid "Edit"
+msgstr ""
+
+#: templates/catalog/book_detail.html:38
+msgid "Delete"
+msgstr ""
+
+#: templates/catalog/book_detail.html:44
+msgid "Same category"
+msgstr ""
+
+#: templates/catalog/book_form.html:4
+msgid "Edit book"
+msgstr ""
+
+#: templates/catalog/book_form.html:22 templates/users/profile.html:25
+msgid "Save"
+msgstr ""
+
+#: templates/catalog/book_list.html:9
+msgid "Filters"
+msgstr ""
+
+#: templates/catalog/book_list.html:13 templates/catalog/stats.html:18
+msgid "Category"
+msgstr ""
+
+#: templates/catalog/book_list.html:15
+msgid "All"
+msgstr ""
+
+#: templates/catalog/book_list.html:22 templates/catalog/stats.html:14
+msgid "Price from / to"
+msgstr ""
+
+#: templates/catalog/book_list.html:29
+msgid "Sort"
+msgstr ""
+
+#: templates/catalog/book_list.html:31
+msgid "By title"
+msgstr ""
+
+#: templates/catalog/book_list.html:32
+msgid "Cheap first"
+msgstr ""
+
+#: templates/catalog/book_list.html:33
+msgid "Expensive first"
+msgstr ""
+
+#: templates/catalog/book_list.html:34
+msgid "New first"
+msgstr ""
+
+#: templates/catalog/book_list.html:39
+msgid "Only in stock"
+msgstr ""
+
+#: templates/catalog/book_list.html:41
+msgid "Apply"
+msgstr ""
+
+#: templates/catalog/book_list.html:42
+msgid "Reset"
+msgstr ""
+
+#: templates/catalog/book_list.html:60
+msgid "Details"
+msgstr ""
+
+#: templates/catalog/book_list.html:65
+msgid "No books found."
+msgstr ""
+
+#: templates/catalog/stats.html:11
+msgid "Average price"
+msgstr ""
+
+#: templates/catalog/stats.html:12
+msgid "Total stock"
+msgstr ""
+
+#: templates/catalog/stats.html:16
+msgid "Categories"
+msgstr ""
+
+#: templates/emails/order_created.txt:1
+#, python-format
+msgid "Hello, %(name)s!"
+msgstr ""
+
+#: templates/emails/order_created.txt:3
+#, python-format
+msgid "Your order #%(id)s was created."
+msgstr ""
+
+#: templates/emails/order_created.txt:9
+msgid "Delivery address"
+msgstr ""
+
+#: templates/emails/order_created.txt:11
+msgid "Thank you for shopping in Bookstore!"
+msgstr ""
+
+#: templates/orders/create.html:21
+msgid "Place order"
+msgstr ""
+
+#: templates/orders/create.html:26
+msgid "Your order"
+msgstr ""
+
+#: templates/orders/created.html:4 templates/orders/created.html:7
+#: templates/orders/my_orders.html:11
+msgid "Order"
+msgstr ""
+
+#: templates/orders/created.html:8
+#, python-format
+msgid "Thank you, %(name)s! We sent the details to %(email)s."
+msgstr ""
+
+#: templates/orders/created.html:9
+msgid "Status"
+msgstr ""
+
+#: templates/orders/created.html:27
+msgid "Pay by card (Stripe)"
+msgstr ""
+
+#: templates/orders/created.html:30
+msgid "Online payment is not configured. We will contact you."
+msgstr ""
+
+#: templates/orders/my_orders.html:22
+msgid "You have no orders yet."
+msgstr ""
+
+#: templates/orders/payment_cancel.html:4
+#: templates/orders/payment_cancel.html:7
+msgid "Payment canceled"
+msgstr ""
+
+#: templates/orders/payment_cancel.html:8
+msgid "Your order is saved, you can pay it later."
+msgstr ""
+
+#: templates/orders/payment_cancel.html:9
+#: templates/orders/payment_success.html:14
+msgid "Back to books"
+msgstr ""
+
+#: templates/orders/payment_success.html:4
+msgid "Payment"
+msgstr ""
+
+#: templates/orders/payment_success.html:8
+msgid "Payment successful"
+msgstr ""
+
+#: templates/orders/payment_success.html:9
+#, python-format
+msgid "Order #%(id)s is paid. Thank you!"
+msgstr ""
+
+#: templates/orders/payment_success.html:11
+msgid "Payment is processing"
+msgstr ""
+
+#: templates/orders/payment_success.html:12
+#, python-format
+msgid "We are waiting for confirmation from the bank for order #%(id)s."
+msgstr ""
+
+#: templates/registration/login.html:16
+msgid "Username"
+msgstr ""
+
+#: templates/registration/login.html:20
+msgid "Password"
+msgstr ""
+
+#: templates/users/profile.html:4 templates/users/profile.html:9
+msgid "Profile"
+msgstr ""
+
+#: templates/users/profile.html:11
+msgid "Groups"
+msgstr ""
+
+#: templates/users/profile.html:12
+msgid "none"
+msgstr ""
+
+#: users/views.py:27
+msgid "Welcome! You are registered"
+msgstr ""
+
+#: users/views.py:40
+msgid "Profile was saved"
+msgstr ""

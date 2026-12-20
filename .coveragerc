@@ -1,0 +1,9 @@
+[run]
+source =
+    catalog
+    users
+    cart
+    orders
+omit =
+    */migrations/*
+    */management/*

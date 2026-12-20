@@ -9,6 +9,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from django.utils.translation import gettext as _
 
 from cart.cart import Cart
 
@@ -23,7 +24,7 @@ logger = logging.getLogger("orders")
 def order_create(request):
     cart = Cart(request)
     if len(cart) == 0:
-        messages.info(request, "Your cart is empty")
+        messages.info(request, _("Your cart is empty"))
         return redirect("catalog:book_list")
 
     if request.method == "POST":
@@ -82,7 +83,7 @@ def payment_start(request, order_id):
         return redirect("catalog:book_list")
 
     if not settings.STRIPE_SECRET_KEY:
-        messages.error(request, "Payment is not configured")
+        messages.error(request, _("Payment is not configured"))
         return redirect("orders:created", order_id=order.id)
 
     try:
@@ -93,7 +94,7 @@ def payment_start(request, order_id):
         )
     except stripe.error.StripeError as error:
         logger.error("Stripe error for order %s: %s", order.id, error)
-        messages.error(request, "Payment service error, try again later")
+        messages.error(request, _("Payment service error, try again later"))
         return redirect("orders:created", order_id=order.id)
 
     order.stripe_session_id = session.id
