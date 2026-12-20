@@ -5,6 +5,8 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /health/
+    # деплой запускає GitHub Actions після успішних тестів (deploy hook)
+    autoDeploy: false
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: config.settings.production
