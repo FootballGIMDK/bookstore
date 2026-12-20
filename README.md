@@ -13,5 +13,3 @@ python manage.py fill_books
 python manage.py createsuperuser
 python manage.py runserver
 ```
-
-Результат ORM запитів: `python manage.py show_queries`
