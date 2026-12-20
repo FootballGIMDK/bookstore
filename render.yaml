@@ -18,7 +18,9 @@ services:
         value: https://*.onrender.com
       - key: RUN_MIGRATIONS
         value: "1"
-      # на безкоштовному плані немає background worker, тому задачі celery виконуються одразу
+      # на безкоштовному плані немає background worker, тому задачі celery виконуються одразу.
+      # Redis на free плані можна мати тільки один, тому без REDIS_URL кеш працює в памʼяті (LocMemCache).
+      # Якщо є свій Redis - додати REDIS_URL в Environment сервісу.
       - key: CELERY_ALWAYS_EAGER
         value: "True"
       - key: EMAIL_BACKEND
@@ -27,22 +29,12 @@ services:
         fromDatabase:
           name: bookstore-db
           property: connectionString
-      - key: REDIS_URL
-        fromService:
-          type: keyvalue
-          name: bookstore-redis
-          property: connectionString
       - key: SENTRY_DSN
         sync: false
       - key: STRIPE_SECRET_KEY
         sync: false
       - key: STRIPE_WEBHOOK_SECRET
         sync: false
-
-  - type: keyvalue
-    name: bookstore-redis
-    plan: free
-    ipAllowList: []
 
 databases:
   - name: bookstore-db
