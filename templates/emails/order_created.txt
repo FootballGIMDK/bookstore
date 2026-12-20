@@ -1,0 +1,11 @@
+Hello, {{ order.first_name }}!
+
+Your order #{{ order.id }} was created.
+
+{% for item in order.items.all %}- {{ item.book.title }} x {{ item.quantity }} = {{ item.get_cost }} грн
+{% endfor %}
+Total: {{ order.get_total_price }} грн
+
+Delivery address: {{ order.address }}
+
+Thank you for shopping in Bookstore!

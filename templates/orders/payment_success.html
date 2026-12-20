@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Payment - Bookstore{% endblock %}
+
+{% block content %}
+{% if order.is_paid %}
+    <h2>Payment successful</h2>
+    <p>Order #{{ order.id }} is paid. Thank you!</p>
+{% else %}
+    <h2>Payment is processing</h2>
+    <p>We are waiting for confirmation from the bank for order #{{ order.id }}.</p>
+{% endif %}
+<a href="{% url 'catalog:book_list' %}" class="btn btn-primary">Back to books</a>
+{% endblock %}

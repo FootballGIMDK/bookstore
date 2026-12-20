@@ -47,6 +47,8 @@ INSTALLED_APPS = [
 
     'users',
     'catalog',
+    'cart',
+    'orders',
 ]
 
 MIDDLEWARE = [
@@ -80,6 +82,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'cart.context_processors.cart',
             ],
         },
     },
@@ -177,6 +180,22 @@ LOGIN_URL = 'users:login'
 LOGIN_REDIRECT_URL = 'catalog:book_list'
 LOGOUT_REDIRECT_URL = 'catalog:book_list'
 
+# Email
+# в розробці листи просто друкуються в консоль
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
+EMAIL_HOST = os.getenv('EMAIL_HOST', 'localhost')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'True') == 'True'
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'Bookstore <noreply@bookstore.local>')
+
+# Stripe (тестові ключі беруться з https://dashboard.stripe.com/test/apikeys)
+STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY', '')
+STRIPE_PUBLISHABLE_KEY = os.getenv('STRIPE_PUBLISHABLE_KEY', '')
+STRIPE_WEBHOOK_SECRET = os.getenv('STRIPE_WEBHOOK_SECRET', '')
+STRIPE_CURRENCY = 'uah'
+
 # Logging
 LOGS_DIR = BASE_DIR / 'logs'
 LOGS_DIR.mkdir(exist_ok=True)
@@ -205,6 +224,7 @@ LOGGING = {
     'loggers': {
         'catalog': {'handlers': ['console', 'file'], 'level': 'INFO'},
         'users': {'handlers': ['console', 'file'], 'level': 'INFO'},
+        'orders': {'handlers': ['console', 'file'], 'level': 'INFO'},
         'requests': {'handlers': ['file'], 'level': 'INFO'},
         'django': {'handlers': ['console'], 'level': 'WARNING'},
     },

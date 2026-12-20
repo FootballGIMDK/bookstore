@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}My orders - Bookstore{% endblock %}
+
+{% block content %}
+<h2>My orders</h2>
+{% for order in orders %}
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between">
+            <a href="{% url 'orders:created' order.id %}">Order #{{ order.id }}</a>
+            <span>{{ order.created_at|date:"d.m.Y H:i" }}</span>
+            <span class="badge bg-info">{{ order.get_status_display }}</span>
+        </div>
+        <ul class="list-group list-group-flush">
+            {% for item in order.items.all %}
+                <li class="list-group-item">{{ item.book.title }} x {{ item.quantity }} - {{ item.get_cost }} грн</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% empty %}
+    <p>You have no orders yet.</p>
+{% endfor %}
+{% endblock %}

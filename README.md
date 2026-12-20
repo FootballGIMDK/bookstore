@@ -53,6 +53,20 @@ python manage.py dumpdata catalog --indent 2 -o fixtures/catalog.json
 docker compose exec web python manage.py loaddata fixtures/catalog.json
 ```
 
+## ДЗ 21. Інтеграція платежів та транзакційність
+
+- моделі `Order` і `OrderItem` (app `orders`), адмінка з інлайном `OrderItem`
+- кошик у сесії - клас `Cart` в `cart/cart.py` (методи `add`, `remove`, `clear`, `get_total_price`),
+  кількість у кошику видно в navbar
+- оформлення замовлення в `transaction.atomic` (`orders/services.py`): створюється замовлення,
+  позиції і зменшується склад; якщо книги не вистачає - все відкочується
+- оплата через Stripe Checkout Session (`orders/payments.py`), після оплати статус `paid`,
+  є webhook `/orders/stripe/webhook/`
+- лист покупцю після створення замовлення (в розробці друкується в консоль)
+- сторінка "My orders" для залогіненого користувача
+
+Для оплати треба тестові ключі Stripe у `.env` (`STRIPE_SECRET_KEY`), тестова картка `4242 4242 4242 4242`.
+
 ## Запуск
 
 ```bash

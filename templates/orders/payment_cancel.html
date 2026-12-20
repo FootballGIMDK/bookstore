@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Payment canceled - Bookstore{% endblock %}
+
+{% block content %}
+<h2>Payment canceled</h2>
+<p>Your order is saved, you can pay it later.</p>
+<a href="{% url 'catalog:book_list' %}" class="btn btn-primary">Back to books</a>
+{% endblock %}
