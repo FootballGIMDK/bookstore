@@ -21,6 +21,11 @@
         <p class="fs-4"><strong>{{ book.price }} грн</strong></p>
         {% if book.in_stock %}
             <p class="text-success">In stock: {{ book.stock }}</p>
+            <form action="{% url 'cart:add' book.id %}" method="post" class="d-flex gap-2 mb-3" style="max-width: 260px">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="1" min="1" max="{{ book.stock }}" class="form-control">
+                <button type="submit" class="btn btn-success text-nowrap">Add to cart</button>
+            </form>
         {% else %}
             <p class="text-danger">Out of stock</p>
         {% endif %}

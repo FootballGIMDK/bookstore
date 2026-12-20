@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Cart - Bookstore{% endblock %}
+
+{% block content %}
+<h2>Cart</h2>
+{% if cart|length %}
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Book</th><th>Price</th><th style="width: 180px">Quantity</th><th>Total</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for item in cart %}
+            <tr>
+                <td><a href="{{ item.book.get_absolute_url }}">{{ item.book.title }}</a></td>
+                <td>{{ item.price }} грн</td>
+                <td>
+                    <form action="{% url 'cart:add' item.book.id %}" method="post" class="d-flex gap-1">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.book.stock }}" class="form-control form-control-sm">
+                        <input type="hidden" name="override" value="1">
+                        <button class="btn btn-sm btn-outline-secondary" type="submit">OK</button>
+                    </form>
+                </td>
+                <td>{{ item.total_price }} грн</td>
+                <td>
+                    <form action="{% url 'cart:remove' item.book.id %}" method="post">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr><th colspan="3">Total</th><th colspan="2">{{ cart.get_total_price }} грн</th></tr>
+        </tfoot>
+    </table>
+    <div class="d-flex gap-2">
+        <a href="{% url 'orders:create' %}" class="btn btn-success">Checkout</a>
+        <a href="{% url 'catalog:book_list' %}" class="btn btn-outline-primary">Continue shopping</a>
+        <form action="{% url 'cart:clear' %}" method="post" class="ms-auto">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger" type="submit">Clear cart</button>
+        </form>
+    </div>
+{% else %}
+    <p>Cart is empty. <a href="{% url 'catalog:book_list' %}">Go to books</a></p>
+{% endif %}
+{% endblock %}

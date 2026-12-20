@@ -24,3 +24,5 @@ docker compose up -d --build
 ```
 
 Сайт на http://localhost:8000
+
+Для оплати потрібні тестові ключі Stripe в `.env`
