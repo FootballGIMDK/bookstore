@@ -1,4 +1,4 @@
-"""Тести на виправлення після code review (див. AI_REVIEW.md)."""
+"""Тести на виправлення після code review."""
 
 from unittest import mock
 

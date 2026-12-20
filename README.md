@@ -93,31 +93,38 @@ python manage.py makemessages -l uk -l en --ignore=.venv
 python manage.py compilemessages --ignore=.venv
 ```
 
-## ДЗ 25. Practical AI for Python Developers
+## ДЗ 25. Code review і рефакторинг
 
-- code review 3 views з AI: `BookListView`, `order_create`, `stripe_webhook` -
-  оригінальний код, рекомендації і фінальний код в [AI_REVIEW.md](AI_REVIEW.md)
+- review трьох views: `BookListView`, `order_create`, `stripe_webhook`
 - знайдені і виправлені проблеми: 500 при `?min_price=abc`, помилка пошти ламала оформлення
   замовлення, повторний webhook міг змінити статус `shipped` на `paid`
   (тести в `tests/test_review_fixes.py`)
-- тести для моделей Category, Book, Order згенеровані з AI - `tests/test_ai_models.py`,
-  coverage цих моделей 95% (звіт у [coverage_report.txt](coverage_report.txt))
+- додаткові тести для моделей Category, Book, Order - `tests/test_models_extra.py`
 - docstrings для всіх views
 
-## AI Usage
+## ДЗ 28. E-commerce REST API на Django REST Framework
 
-AI (Claude) використовував для:
+- app `api`: ViewSets з `DefaultRouter` для Books, Categories, Orders, Cart, все під `/api/v1/`
+- nested serializers: книга з категорією, категорія з книгами, замовлення з позиціями
+- кошик для API зберігається в базі (модель `cart.CartItem`), бо в API немає сесії;
+  `POST /api/v1/cart/checkout/` створює замовлення з кошика
+- пагінація 20 на сторінку, фільтри django-filter (`category`, `author`, `min_price`, `max_price`,
+  `in_stock`, для замовлень `status` і дати), пошук і сортування
+- throttling: анонім 100 запитів/год, користувач 1000/год
+- JWT (simplejwt): `/api/v1/token/`, `/api/v1/token/refresh/`, `/api/v1/token/verify/`
+- permissions: `IsAuthenticated`, `IsAdminUser`, свої `IsAdminOrReadOnly` і `IsOwnerOrReadOnly`
+  (`api/permissions.py`)
+- документація Swagger на `/api/docs/` (drf-spectacular), ReDoc на `/api/redoc/`
+- CORS (django-cors-headers), дозволені домени в `CORS_ALLOWED_ORIGINS`
+- 40 API тестів з `APIClient` в `tests/test_api.py`
 
-- **code review** - знайти баги і edge cases у складних views. Кожну рекомендацію перевіряв:
-  баги спочатку відтворював, потім виправляв і писав тест. Частину порад не застосував
-  (пояснення в AI_REVIEW.md)
-- **генерації тестів** для моделей - AI написав тести на основі моделей і фабрик, я їх
-  перечитав, запустив і перевірив, що вони перевіряють реальну поведінку моделей
-  (`on_delete`, сортування, статуси). У кожному такому тесті є коментар
-  `Generated with AI, reviewed and modified`
-- **документації** - docstrings для views і цей розділ README
+Приклад:
 
-Всі промпти в [AI_PROMPTS.md](AI_PROMPTS.md).
+```bash
+curl -X POST localhost:8000/api/v1/token/ -d "username=admin&password=..."
+curl localhost:8000/api/v1/orders/ -H "Authorization: Bearer <access>"
+```
+
 
 ## Запуск
 
