@@ -4,7 +4,6 @@ from decimal import Decimal
 
 import pytest
 from django.core import mail
-from django.core.cache import cache
 from rest_framework.test import APIClient
 from rest_framework.throttling import AnonRateThrottle
 
@@ -21,12 +20,6 @@ BOOKS_URL = "/api/v1/books/"
 CATEGORIES_URL = "/api/v1/categories/"
 ORDERS_URL = "/api/v1/orders/"
 CART_URL = "/api/v1/cart/"
-
-
-@pytest.fixture(autouse=True)
-def clear_cache():
-    # лічильники throttling зберігаються в кеші
-    cache.clear()
 
 
 @pytest.fixture
@@ -335,7 +328,8 @@ def test_cors_unknown_origin(api):
     assert "Access-Control-Allow-Origin" not in response
 
 
-def test_throttling(api, monkeypatch):
+def test_throttling(api, book, monkeypatch):
     monkeypatch.setattr(AnonRateThrottle, "THROTTLE_RATES", {"anon": "3/minute", "user": None})
-    statuses = [api.get(BOOKS_URL).status_code for _ in range(4)]
+    # сторінка книги не кешується, тому кожен запит проходить через throttling
+    statuses = [api.get(f"{BOOKS_URL}{book.pk}/").status_code for _ in range(4)]
     assert statuses == [200, 200, 200, 429]

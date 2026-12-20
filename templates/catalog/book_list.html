@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n cache %}
 
 {% block title %}{% translate "Books" %} - Bookstore{% endblock %}
 
@@ -48,6 +48,7 @@
         <div class="row">
             {% for book in books %}
                 <div class="col-sm-6 col-lg-4 mb-3">
+                    {% cache 900 book_card book.pk request.LANGUAGE_CODE %}
                     <div class="card h-100 book-card">
                         <div class="card-body">
                             <h5 class="card-title">{{ book.title }}</h5>
@@ -60,6 +61,7 @@
                             <a href="{{ book.get_absolute_url }}" class="btn btn-sm btn-outline-primary">{% translate "Details" %}</a>
                         </div>
                     </div>
+                    {% endcache %}
                 </div>
             {% empty %}
                 <p>{% translate "No books found." %}</p>

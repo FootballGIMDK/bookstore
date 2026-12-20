@@ -31,7 +31,7 @@ def test_book_list_with_bad_price_does_not_crash(client):
 
 def test_order_created_even_if_email_fails(client, book, order_data):
     client.post(reverse("cart:add", args=[book.pk]), {"quantity": 1})
-    with mock.patch("orders.views.send_order_created_email", side_effect=OSError("smtp down")):
+    with mock.patch("orders.views.send_order_email_task.delay", side_effect=OSError("redis down")):
         response = client.post(reverse("orders:create"), order_data)
 
     order = Order.objects.get()

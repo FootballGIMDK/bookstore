@@ -2,6 +2,7 @@ from asgiref.sync import sync_to_async
 from django.db.models import Avg, Count, Max, Min, Sum
 from django.http import Http404, JsonResponse
 from django.shortcuts import render
+from django.views.decorators.cache import cache_page
 
 from .models import Book, Category
 
@@ -31,6 +32,7 @@ async def stats_view(request):
     return await sync_to_async(render)(request, "catalog/stats.html", context)
 
 
+@cache_page(60)
 async def book_search_api(request):
     """Пошук книг для автодоповнення: /api/search/?q=..."""
     q = request.GET.get("q", "").strip()

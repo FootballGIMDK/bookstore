@@ -23,7 +23,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Сайт на http://localhost:8000
+Сайт на http://localhost:8000 (через nginx), в compose ще postgres, redis, celery і celery-beat
 
 Для оплати потрібні тестові ключі Stripe в `.env`
 

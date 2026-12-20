@@ -16,7 +16,8 @@ from cart.cart import Cart
 from .forms import OrderCreateForm
 from .models import Order
 from .payments import create_checkout_session, is_session_paid
-from .services import NotEnoughStock, create_order, send_order_created_email
+from .services import NotEnoughStock, create_order
+from .tasks import send_order_email_task
 
 logger = logging.getLogger("orders")
 
@@ -40,7 +41,8 @@ def order_create(request):
             cart.clear()
             request.session["order_id"] = order.id
             try:
-                send_order_created_email(order)
+                # лист відправляє celery у фоні
+                send_order_email_task.delay(order.id)
             except Exception:
                 # замовлення вже створене, тому через пошту не показуємо помилку
                 logger.exception("Could not send email for order %s", order.id)
