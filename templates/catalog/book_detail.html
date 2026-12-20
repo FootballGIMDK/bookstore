@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} - Bookstore{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'catalog:book_list' %}">Books</a></li>
+        {% if book.category %}
+            <li class="breadcrumb-item"><a href="{% url 'catalog:book_list' %}?category={{ book.category.slug }}">{{ book.category }}</a></li>
+        {% endif %}
+        <li class="breadcrumb-item active">{{ book.title }}</li>
+    </ol>
+</nav>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2>{{ book.title }}</h2>
+        <p class="text-muted">{{ book.author }}</p>
+        <p>{{ book.description|linebreaksbr }}</p>
+        <p class="fs-4"><strong>{{ book.price }} грн</strong></p>
+        {% if book.in_stock %}
+            <p class="text-success">In stock: {{ book.stock }}</p>
+        {% else %}
+            <p class="text-danger">Out of stock</p>
+        {% endif %}
+
+        <a href="{% url 'catalog:book_update' book.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'catalog:book_delete' book.pk %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+
+{% if same_category %}
+    <h4>Same category</h4>
+    <ul>
+        {% for other in same_category %}
+            <li><a href="{{ other.get_absolute_url }}">{{ other.title }}</a> - {{ other.price }} грн</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

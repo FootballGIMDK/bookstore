@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Delete book - Bookstore{% endblock %}
+
+{% block content %}
+<h2>Delete book</h2>
+<p>Are you sure you want to delete "{{ object.title }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a href="{{ object.get_absolute_url }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

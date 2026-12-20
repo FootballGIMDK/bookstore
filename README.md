@@ -9,6 +9,13 @@
 - адмінка: книги інлайном у категорії, фільтри, пошук
 - ORM запити з `filter`, `annotate`, `Q` у `catalog/queries.py`
 
+## ДЗ 14. Views у Django
+
+- Class-Based Views: `ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView` (`catalog/views.py`)
+- шаблони на Bootstrap 5: `base.html` з navbar, список книг з пагінацією (6 на сторінку)
+- фільтри у списку: пошук, категорія, ціна від/до, тільки в наявності, сортування
+- статичні файли в `static/`, URL з namespace `catalog:`
+
 ## Запуск
 
 ```bash

@@ -1,0 +1,11 @@
+body {
+    background-color: #f7f7f7;
+}
+
+.book-card {
+    transition: box-shadow 0.2s;
+}
+
+.book-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
