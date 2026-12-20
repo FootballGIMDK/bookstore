@@ -93,6 +93,32 @@ python manage.py makemessages -l uk -l en --ignore=.venv
 python manage.py compilemessages --ignore=.venv
 ```
 
+## ДЗ 25. Practical AI for Python Developers
+
+- code review 3 views з AI: `BookListView`, `order_create`, `stripe_webhook` -
+  оригінальний код, рекомендації і фінальний код в [AI_REVIEW.md](AI_REVIEW.md)
+- знайдені і виправлені проблеми: 500 при `?min_price=abc`, помилка пошти ламала оформлення
+  замовлення, повторний webhook міг змінити статус `shipped` на `paid`
+  (тести в `tests/test_review_fixes.py`)
+- тести для моделей Category, Book, Order згенеровані з AI - `tests/test_ai_models.py`,
+  coverage цих моделей 95% (звіт у [coverage_report.txt](coverage_report.txt))
+- docstrings для всіх views
+
+## AI Usage
+
+AI (Claude) використовував для:
+
+- **code review** - знайти баги і edge cases у складних views. Кожну рекомендацію перевіряв:
+  баги спочатку відтворював, потім виправляв і писав тест. Частину порад не застосував
+  (пояснення в AI_REVIEW.md)
+- **генерації тестів** для моделей - AI написав тести на основі моделей і фабрик, я їх
+  перечитав, запустив і перевірив, що вони перевіряють реальну поведінку моделей
+  (`on_delete`, сортування, статуси). У кожному такому тесті є коментар
+  `Generated with AI, reviewed and modified`
+- **документації** - docstrings для views і цей розділ README
+
+Всі промпти в [AI_PROMPTS.md](AI_PROMPTS.md).
+
 ## Запуск
 
 ```bash

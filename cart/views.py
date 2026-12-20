@@ -9,12 +9,14 @@ from .cart import Cart
 
 
 def cart_detail(request):
+    """Сторінка кошика."""
     cart = Cart(request)
     return render(request, "cart/detail.html", {"cart": cart})
 
 
 @require_POST
 def cart_add(request, book_id):
+    """Додає книгу в кошик або змінює кількість (якщо override=1)."""
     cart = Cart(request)
     book = get_object_or_404(Book, id=book_id)
 
@@ -36,6 +38,7 @@ def cart_add(request, book_id):
 
 @require_POST
 def cart_remove(request, book_id):
+    """Видаляє книгу з кошика."""
     cart = Cart(request)
     book = get_object_or_404(Book, id=book_id)
     cart.remove(book)
@@ -44,5 +47,6 @@ def cart_remove(request, book_id):
 
 @require_POST
 def cart_clear(request):
+    """Очищає кошик."""
     Cart(request).clear()
     return redirect("cart:detail")

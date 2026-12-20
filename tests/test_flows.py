@@ -184,7 +184,8 @@ def test_stripe_error(client, book, order_data, settings):
     assert "Payment service error" in response.content.decode()
 
 
-def test_stripe_webhook_marks_order_paid(client):
+def test_stripe_webhook_marks_order_paid(client, settings):
+    settings.STRIPE_WEBHOOK_SECRET = "whsec_test"
     order = OrderFactory()
     OrderItemFactory(order=order)
     event = {
@@ -200,7 +201,8 @@ def test_stripe_webhook_marks_order_paid(client):
     assert order.status == Order.Status.PAID
 
 
-def test_stripe_webhook_bad_signature(client):
+def test_stripe_webhook_bad_signature(client, settings):
+    settings.STRIPE_WEBHOOK_SECRET = "whsec_test"
     response = client.post(
         reverse("orders:stripe_webhook"),
         data="{}",

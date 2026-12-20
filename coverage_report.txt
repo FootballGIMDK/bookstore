@@ -1,0 +1,49 @@
+Coverage report (pytest --cov), 20.12.2026
+
+== Тести моделей, згенеровані з AI (tests/test_ai_models.py) ==
+Name                Stmts   Miss  Cover
+---------------------------------------
+catalog/models.py      31      3    90%
+orders/models.py       43      1    98%
+---------------------------------------
+TOTAL                  74      4    95%
+
+== Всі тести ==
+Name                         Stmts   Miss  Cover
+------------------------------------------------
+cart/__init__.py                 0      0   100%
+cart/apps.py                     4      0   100%
+cart/cart.py                    43      0   100%
+cart/context_processors.py       3      0   100%
+cart/urls.py                     4      0   100%
+cart/views.py                   35      8    77%
+catalog/__init__.py              0      0   100%
+catalog/admin.py                22      1    95%
+catalog/apps.py                  4      0   100%
+catalog/async_views.py          28      0   100%
+catalog/forms.py                19      0   100%
+catalog/models.py               31      0   100%
+catalog/queries.py              14     14     0%
+catalog/urls.py                  4      0   100%
+catalog/views.py                90      1    99%
+orders/__init__.py               0      0   100%
+orders/admin.py                 23      4    83%
+orders/apps.py                   4      0   100%
+orders/forms.py                 10      0   100%
+orders/models.py                43      0   100%
+orders/payments.py              13      0   100%
+orders/services.py              30      0   100%
+orders/urls.py                   4      0   100%
+orders/views.py                108      3    97%
+users/__init__.py                0      0   100%
+users/admin.py                  10      0   100%
+users/apps.py                    6      0   100%
+users/forms.py                  19      0   100%
+users/middleware.py             14      0   100%
+users/models.py                 12      0   100%
+users/signals.py                14      0   100%
+users/urls.py                    5      0   100%
+users/views.py                  31      0   100%
+------------------------------------------------
+TOTAL                          647     31    95%
+96 passed in 3.25s

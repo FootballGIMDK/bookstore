@@ -1,4 +1,5 @@
 import logging
+from decimal import Decimal, InvalidOperation
 
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
@@ -13,7 +14,22 @@ from .models import Book, Category
 logger = logging.getLogger("catalog")
 
 
+def parse_price(value):
+    """Перетворює ціну з GET параметра в Decimal. Якщо там не число - повертає None."""
+    if not value:
+        return None
+    try:
+        price = Decimal(value)
+    except InvalidOperation:
+        return None
+    if not price.is_finite() or price < 0:
+        return None
+    return price
+
+
 class BookListView(ListView):
+    """Список книг з пошуком, фільтрами, сортуванням і пагінацією."""
+
     model = Book
     template_name = "catalog/book_list.html"
     context_object_name = "books"
@@ -30,12 +46,12 @@ class BookListView(ListView):
         if category:
             books = books.filter(category__slug=category)
 
-        min_price = self.request.GET.get("min_price")
-        if min_price:
+        min_price = parse_price(self.request.GET.get("min_price"))
+        if min_price is not None:
             books = books.filter(price__gte=min_price)
 
-        max_price = self.request.GET.get("max_price")
-        if max_price:
+        max_price = parse_price(self.request.GET.get("max_price"))
+        if max_price is not None:
             books = books.filter(price__lte=max_price)
 
         if self.request.GET.get("in_stock"):
@@ -58,6 +74,8 @@ class BookListView(ListView):
 
 
 class BookDetailView(DetailView):
+    """Сторінка книги і ще кілька книг з тієї ж категорії."""
+
     model = Book
     template_name = "catalog/book_detail.html"
     context_object_name = "book"
@@ -72,6 +90,8 @@ class BookDetailView(DetailView):
 
 
 class BookCreateView(PermissionRequiredMixin, CreateView):
+    """Додавання книги (потрібне право catalog.add_book)."""
+
     model = Book
     form_class = BookForm
     template_name = "catalog/book_form.html"
@@ -85,6 +105,8 @@ class BookCreateView(PermissionRequiredMixin, CreateView):
 
 
 class BookUpdateView(PermissionRequiredMixin, UpdateView):
+    """Редагування книги (потрібне право catalog.change_book)."""
+
     model = Book
     form_class = BookForm
     template_name = "catalog/book_form.html"
@@ -97,6 +119,8 @@ class BookUpdateView(PermissionRequiredMixin, UpdateView):
 
 
 class BookDeleteView(PermissionRequiredMixin, DeleteView):
+    """Видалення книги (потрібне право catalog.delete_book)."""
+
     model = Book
     template_name = "catalog/book_confirm_delete.html"
     success_url = reverse_lazy("catalog:book_list")
