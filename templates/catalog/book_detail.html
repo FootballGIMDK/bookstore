@@ -25,8 +25,12 @@
             <p class="text-danger">Out of stock</p>
         {% endif %}
 
-        <a href="{% url 'catalog:book_update' book.pk %}" class="btn btn-warning">Edit</a>
-        <a href="{% url 'catalog:book_delete' book.pk %}" class="btn btn-danger">Delete</a>
+        {% if perms.catalog.change_book %}
+            <a href="{% url 'catalog:book_update' book.pk %}" class="btn btn-warning">Edit</a>
+        {% endif %}
+        {% if perms.catalog.delete_book %}
+            <a href="{% url 'catalog:book_delete' book.pk %}" class="btn btn-danger">Delete</a>
+        {% endif %}
     </div>
 </div>
 

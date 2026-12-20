@@ -16,6 +16,18 @@
 - фільтри у списку: пошук, категорія, ціна від/до, тільки в наявності, сортування
 - статичні файли в `static/`, URL з namespace `catalog:`
 
+## ДЗ 16. Авторизація та безпека в Django
+
+- Custom User Model (`users.User` на основі `AbstractUser`, поля email, phone, address)
+- login / logout / register / profile (app `users`)
+- групи `Managers` і `Customers` з правами (`python manage.py create_groups`),
+  нові користувачі автоматично потрапляють у `Customers`
+- додавати, редагувати і видаляти книги можуть тільки ті, в кого є права (`PermissionRequiredMixin`)
+- Django Debug Toolbar (тільки при `DEBUG=True`)
+- logging у консоль і файл `logs/app.log` (логіни, створення/видалення книг, всі запити)
+- custom middleware `users.middleware.RequestTimeMiddleware` - рахує час запиту, пише в лог
+  і додає заголовок `X-Request-Time-ms`
+
 ## Запуск
 
 ```bash
@@ -24,6 +36,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py fill_books      # тестові книги
+python manage.py create_groups   # групи і права
 python manage.py show_queries    # результат ORM запитів
 python manage.py createsuperuser
 python manage.py runserver
