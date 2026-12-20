@@ -30,7 +30,7 @@ def test_create_order_decreases_stock(cart, book, order_data, user):
     form = OrderCreateForm(data=order_data)
     assert form.is_valid()
 
-    order = create_order(form, cart, user)
+    order = create_order(form.cleaned_data, cart, user)
 
     assert order.user == user
     assert order.items.count() == 1
@@ -47,7 +47,7 @@ def test_create_order_rollback_when_not_enough_stock(cart, book, order_data):
     form = OrderCreateForm(data=order_data)
     form.is_valid()
     with pytest.raises(NotEnoughStock):
-        create_order(form, cart)
+        create_order(form.cleaned_data, cart)
 
     assert Order.objects.count() == 0
     assert Book.objects.get(pk=book.pk).stock == 5

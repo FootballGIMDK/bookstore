@@ -34,7 +34,6 @@ pip install -r requirements-dev.txt
 pytest --cov
 ```
 
-## AI Usage
+## API
 
-Code review зроблено з AI, результат в AI_REVIEW.md, промпти в AI_PROMPTS.md.
-Тести в tests/test_ai_models.py згенеровані з AI і перевірені вручну.
+Документація: http://localhost:8000/api/docs/

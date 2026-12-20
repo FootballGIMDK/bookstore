@@ -8,7 +8,7 @@ from django.utils.translation import gettext as _
 
 from catalog.models import Book
 
-from .models import OrderItem
+from .models import Order, OrderItem
 
 logger = logging.getLogger("orders")
 
@@ -17,19 +17,22 @@ class NotEnoughStock(Exception):
     pass
 
 
-def create_order(form, cart, user=None):
-    """Створює замовлення з кошика.
+def create_order(order_data, items, user=None):
+    """Створює замовлення.
+
+    order_data - контакти покупця (словник), items - список {"book": ..., "quantity": ...}
+    (підходить і сесійний Cart, і кошик з API).
 
     Все в одній транзакції: якщо якоїсь книги не вистачає на складі,
     то не створиться ні замовлення, ні позиції, і склад не зміниться.
     """
     with transaction.atomic():
-        order = form.save(commit=False)
+        order = Order(**order_data)
         if user is not None and user.is_authenticated:
             order.user = user
         order.save()
 
-        for item in cart:
+        for item in items:
             # блокуємо рядок книги, щоб два покупці одночасно не купили останню
             book = Book.objects.select_for_update().get(pk=item["book"].pk)
             if book.stock < item["quantity"]:

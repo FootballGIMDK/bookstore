@@ -4,6 +4,7 @@ source =
     users
     cart
     orders
+    api
 omit =
     */migrations/*
     */management/*

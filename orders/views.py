@@ -32,7 +32,7 @@ def order_create(request):
         form = OrderCreateForm(request.POST)
         if form.is_valid():
             try:
-                order = create_order(form, cart, request.user)
+                order = create_order(form.cleaned_data, cart, request.user)
             except NotEnoughStock as error:
                 messages.error(request, str(error))
                 return redirect("cart:detail")
