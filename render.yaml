@@ -1,4 +1,5 @@
 # Blueprint для render.com: Dashboard -> New -> Blueprint -> вибрати цей репозиторій
+# База Postgres на neon.tech (безкоштовна): connection string вставити в DATABASE_URL
 services:
   - type: web
     name: bookstore
@@ -25,19 +26,13 @@ services:
         value: "True"
       - key: EMAIL_BACKEND
         value: django.core.mail.backends.console.EmailBackend
+      - key: LOAD_FIXTURES
+        value: "1"
       - key: DATABASE_URL
-        fromDatabase:
-          name: bookstore-db
-          property: connectionString
+        sync: false
       - key: SENTRY_DSN
         sync: false
       - key: STRIPE_SECRET_KEY
         sync: false
       - key: STRIPE_WEBHOOK_SECRET
         sync: false
-
-databases:
-  - name: bookstore-db
-    plan: free
-    databaseName: bookstore
-    user: bookstore

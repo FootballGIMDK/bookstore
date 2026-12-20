@@ -17,4 +17,9 @@ if [ "$RUN_MIGRATIONS" = "1" ]; then
     python manage.py collectstatic --noinput
 fi
 
+# тестові книги для демо (loaddata оновлює ті самі записи, дублів не буде)
+if [ "$LOAD_FIXTURES" = "1" ]; then
+    python manage.py loaddata fixtures/catalog.json
+fi
+
 exec "$@"
