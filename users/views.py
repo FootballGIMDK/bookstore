@@ -14,6 +14,8 @@ logger = logging.getLogger("users")
 
 
 class RegisterView(CreateView):
+    """Реєстрація. Новий користувач потрапляє в групу Customers і одразу логіниться."""
+
     form_class = RegisterForm
     template_name = "users/register.html"
     success_url = reverse_lazy("catalog:book_list")
@@ -29,6 +31,8 @@ class RegisterView(CreateView):
 
 
 class ProfileView(LoginRequiredMixin, UpdateView):
+    """Редагування свого профілю."""
+
     form_class = ProfileForm
     template_name = "users/profile.html"
     success_url = reverse_lazy("users:profile")

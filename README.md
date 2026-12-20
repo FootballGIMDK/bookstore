@@ -33,3 +33,8 @@ docker compose up -d --build
 pip install -r requirements-dev.txt
 pytest --cov
 ```
+
+## AI Usage
+
+Code review зроблено з AI, результат в AI_REVIEW.md, промпти в AI_PROMPTS.md.
+Тести в tests/test_ai_models.py згенеровані з AI і перевірені вручну.

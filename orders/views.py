@@ -22,6 +22,7 @@ logger = logging.getLogger("orders")
 
 
 def order_create(request):
+    """Оформлення замовлення з кошика: форма з контактами, створення замовлення і лист."""
     cart = Cart(request)
     if len(cart) == 0:
         messages.info(request, _("Your cart is empty"))
@@ -37,8 +38,12 @@ def order_create(request):
                 return redirect("cart:detail")
 
             cart.clear()
-            send_order_created_email(order)
             request.session["order_id"] = order.id
+            try:
+                send_order_created_email(order)
+            except Exception:
+                # замовлення вже створене, тому через пошту не показуємо помилку
+                logger.exception("Could not send email for order %s", order.id)
             return redirect("orders:created", order_id=order.id)
     else:
         initial = {}
@@ -57,6 +62,7 @@ def order_create(request):
 
 
 def get_own_order(request, order_id):
+    """Повертає замовлення, якщо його можна дивитись цьому користувачу, інакше None."""
     # замовлення може дивитись власник або той, хто його щойно створив (гість)
     order = get_object_or_404(Order, id=order_id)
     is_owner = request.user.is_authenticated and order.user_id == request.user.id
@@ -66,6 +72,7 @@ def get_own_order(request, order_id):
 
 
 def order_created(request, order_id):
+    """Сторінка створеного замовлення з кнопкою оплати."""
     order = get_own_order(request, order_id)
     if order is None:
         return redirect("catalog:book_list")
@@ -78,6 +85,7 @@ def order_created(request, order_id):
 
 @require_POST
 def payment_start(request, order_id):
+    """Створює Stripe Checkout Session і перенаправляє користувача на сторінку оплати."""
     order = get_own_order(request, order_id)
     if order is None or order.is_paid:
         return redirect("catalog:book_list")
@@ -103,6 +111,7 @@ def payment_start(request, order_id):
 
 
 def payment_success(request):
+    """Сюди Stripe повертає після оплати. Перевіряємо оплату і ставимо статус paid."""
     session_id = request.GET.get("session_id", "")
     order = Order.objects.filter(stripe_session_id=session_id).first()
     if not session_id or order is None:
@@ -117,13 +126,21 @@ def payment_success(request):
 
 
 def payment_cancel(request):
+    """Користувач скасував оплату на сторінці Stripe."""
     return render(request, "orders/payment_cancel.html")
 
 
 @csrf_exempt
 @require_POST
 def stripe_webhook(request):
-    """Stripe сам повідомляє про оплату, навіть якщо користувач закрив вкладку."""
+    """Stripe сам повідомляє про оплату, навіть якщо користувач закрив вкладку.
+
+    Підпис запиту перевіряється секретом STRIPE_WEBHOOK_SECRET.
+    """
+    if not settings.STRIPE_WEBHOOK_SECRET:
+        logger.error("Stripe webhook called but STRIPE_WEBHOOK_SECRET is not set")
+        return HttpResponse(status=400)
+
     payload = request.body
     signature = request.headers.get("Stripe-Signature", "")
     try:
@@ -131,19 +148,26 @@ def stripe_webhook(request):
             payload, signature, settings.STRIPE_WEBHOOK_SECRET
         )
     except (ValueError, stripe.error.SignatureVerificationError):
+        logger.warning("Stripe webhook with bad signature")
         return HttpResponse(status=400)
 
     if event["type"] == "checkout.session.completed":
         session = event["data"]["object"]
         order_id = session.get("metadata", {}).get("order_id")
         if order_id and session.get("payment_status") == "paid":
-            Order.objects.filter(id=order_id).update(status=Order.Status.PAID)
-            logger.info("Order %s paid (webhook)", order_id)
+            # оновлюємо тільки нові замовлення, щоб не зіпсувати статус "shipped"
+            # і щоб повторний webhook нічого не міняв
+            updated = Order.objects.filter(id=order_id, status=Order.Status.NEW).update(
+                status=Order.Status.PAID
+            )
+            if updated:
+                logger.info("Order %s paid (webhook)", order_id)
 
     return HttpResponse(status=200)
 
 
 @login_required
 def my_orders(request):
+    """Список замовлень залогіненого користувача."""
     orders = request.user.orders.prefetch_related("items__book")
     return render(request, "orders/my_orders.html", {"orders": orders})
