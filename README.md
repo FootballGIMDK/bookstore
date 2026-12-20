@@ -28,6 +28,31 @@
 - custom middleware `users.middleware.RequestTimeMiddleware` - рахує час запиту, пише в лог
   і додає заголовок `X-Request-Time-ms`
 
+## ДЗ 18. Docker
+
+- `Dockerfile` для Django і `docker-compose.yml` з сервісами `web`, `db` (PostgreSQL 16), `redis`
+- volumes для даних postgres, redis і статики, healthchecks для всіх сервісів
+- `docker-entrypoint.sh` чекає postgres, робить міграції, створює групи і collectstatic
+- налаштування з `.env` (приклад в `.env.example`), якщо `POSTGRES_DB` не заданий - буде sqlite
+
+Запуск у докері:
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+Сайт на http://localhost:8000 (інший порт: `WEB_PORT=8010 docker compose up -d`).
+
+Перенесення даних з SQLite в PostgreSQL:
+
+```bash
+# 1. вивантажити дані з sqlite (без POSTGRES_DB в .env)
+python manage.py dumpdata catalog --indent 2 -o fixtures/catalog.json
+# 2. завантажити в postgres
+docker compose exec web python manage.py loaddata fixtures/catalog.json
+```
+
 ## Запуск
 
 ```bash
