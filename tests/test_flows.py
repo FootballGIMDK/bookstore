@@ -61,7 +61,13 @@ def test_login_wrong_password(client, user):
 def test_profile_update(user_client, user):
     response = user_client.post(
         reverse("users:profile"),
-        {"first_name": "Taras", "last_name": "", "email": user.email, "phone": "099", "address": "Lviv"},
+        {
+            "first_name": "Taras",
+            "last_name": "",
+            "email": user.email,
+            "phone": "099",
+            "address": "Lviv",
+        },
     )
     assert response.status_code == 302
     user.refresh_from_db()

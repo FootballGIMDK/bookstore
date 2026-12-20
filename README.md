@@ -1,5 +1,11 @@
 # Bookstore
 
+![CI](https://github.com/FootballGIMDK/bookstore/actions/workflows/django.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.12-blue)
+![Django](https://img.shields.io/badge/django-5.2-green)
+![Coverage](https://img.shields.io/badge/coverage-96%25-brightgreen)
+![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)
+
 Інтернет магазин книг на Django. Домашні завдання курсу Python Pro with AI (Hillel).
 Кожне ДЗ в окремій гілці `homework/lesson_N`, наступна гілка створена від попередньої.
 
@@ -150,6 +156,34 @@ cp .env.example .env
 docker compose up -d --build
 # сайт через nginx: http://localhost:8000
 docker compose logs -f celery
+```
+
+## ДЗ 33. CI/CD і Deploy
+
+- **settings розділені** на `config/settings/base.py`, `development.py`, `production.py`
+  - `manage.py` і тести беруть development, `wsgi.py` і Docker образ - production
+- **production**: `DEBUG=False`, обовʼязковий `SECRET_KEY`, HTTPS redirect, secure cookies, HSTS,
+  `X_FRAME_OPTIONS`, nosniff, `CSRF_TRUSTED_ORIGINS`; `python manage.py check --deploy` без попереджень
+- **WhiteNoise** віддає статику, коли перед django немає nginx
+- **Gunicorn** в Dockerfile, порт береться зі змінної `PORT`
+- база з `DATABASE_URL` (dj-database-url), так її дає Render і GitHub Actions
+- **health check** `/health/`: перевіряє базу і кеш, повертає 200 або 503
+- **GitHub Actions** (`.github/workflows/django.yml`):
+  1. lint - `flake8` і `black --check`
+  2. test - pytest з coverage (мінімум 80%) на Postgres і Redis, перевірка міграцій
+  3. docker - збірка образу, push в Docker Hub після merge в main
+  4. deploy - виклик Render deploy hook
+- **render.yaml** - Blueprint для Render: web (docker), Postgres, Redis (Key Value)
+
+Секрети в GitHub (Settings -> Secrets and variables -> Actions):
+`DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`, `RENDER_DEPLOY_HOOK_URL`.
+
+Перевірка стилю локально:
+
+```bash
+pip install -r requirements-dev.txt
+flake8 .
+black --check .
 ```
 
 

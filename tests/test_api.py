@@ -72,9 +72,9 @@ def test_jwt_wrong_password(api, user):
 
 
 def test_jwt_token_gives_access(api, user):
-    access = api.post(
-        "/api/v1/token/", {"username": user.username, "password": PASSWORD}
-    ).data["access"]
+    access = api.post("/api/v1/token/", {"username": user.username, "password": PASSWORD}).data[
+        "access"
+    ]
     api.credentials(HTTP_AUTHORIZATION=f"Bearer {access}")
     assert api.get(ORDERS_URL).status_code == 200
 

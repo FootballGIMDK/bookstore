@@ -1,0 +1,49 @@
+# Blueprint для render.com: Dashboard -> New -> Blueprint -> вибрати цей репозиторій
+services:
+  - type: web
+    name: bookstore
+    runtime: docker
+    plan: free
+    healthCheckPath: /health/
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      - key: RUN_MIGRATIONS
+        value: "1"
+      # на безкоштовному плані немає background worker, тому задачі celery виконуються одразу
+      - key: CELERY_ALWAYS_EAGER
+        value: "True"
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.console.EmailBackend
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bookstore-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: bookstore-redis
+          property: connectionString
+      - key: SENTRY_DSN
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+
+  - type: keyvalue
+    name: bookstore-redis
+    plan: free
+    ipAllowList: []
+
+databases:
+  - name: bookstore-db
+    plan: free
+    databaseName: bookstore
+    user: bookstore

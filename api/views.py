@@ -131,8 +131,9 @@ class CartViewSet(viewsets.ModelViewSet):
 
         item = CartItem.objects.filter(user=request.user, book=book).first()
         if item:
-            serializer = self.get_serializer(item, data={"quantity": item.quantity + quantity},
-                                             partial=True)
+            serializer = self.get_serializer(
+                item, data={"quantity": item.quantity + quantity}, partial=True
+            )
             serializer.is_valid(raise_exception=True)
             serializer.save()
             return Response(serializer.data, status=status.HTTP_200_OK)

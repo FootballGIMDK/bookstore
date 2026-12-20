@@ -92,9 +92,9 @@ class BookDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         book = self.object
-        context["same_category"] = Book.objects.filter(category=book.category).exclude(
-            pk=book.pk
-        )[:4]
+        context["same_category"] = Book.objects.filter(category=book.category).exclude(pk=book.pk)[
+            :4
+        ]
         return context
 
 

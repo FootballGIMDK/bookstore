@@ -7,7 +7,10 @@ from drf_spectacular.views import (
     SpectacularSwaggerView,
 )
 
+from .views import health_check
+
 urlpatterns = [
+    path("health/", health_check, name="health"),
     path("i18n/", include("django.conf.urls.i18n")),
     path("admin/", admin.site.urls),
     # REST API
