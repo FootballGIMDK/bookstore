@@ -37,7 +37,11 @@ def generate_sales_report(days=1):
     rows = (
         OrderItem.objects.filter(order__created_at__gte=since, order__status__in=paid)
         .values("book__title")
-        .annotate(sold=Sum("quantity"), revenue=Sum(F("price") * F("quantity")), orders=Count("order", distinct=True))
+        .annotate(
+            sold=Sum("quantity"),
+            revenue=Sum(F("price") * F("quantity")),
+            orders=Count("order", distinct=True),
+        )
         .order_by("-revenue")
     )
 

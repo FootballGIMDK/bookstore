@@ -15,8 +15,16 @@ pytestmark = pytest.mark.django_db
 
 @pytest.mark.parametrize(
     "value, expected",
-    [("100", 100), ("10.5", 10.5), ("", None), (None, None), ("abc", None), ("-5", None),
-     ("NaN", None), ("Infinity", None)],
+    [
+        ("100", 100),
+        ("10.5", 10.5),
+        ("", None),
+        (None, None),
+        ("abc", None),
+        ("-5", None),
+        ("NaN", None),
+        ("Infinity", None),
+    ],
 )
 def test_parse_price(value, expected):
     assert parse_price(value) == expected

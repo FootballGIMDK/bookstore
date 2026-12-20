@@ -34,9 +34,7 @@ def test_book_list_filter_by_price_and_stock(client):
     BookFactory(title="Cheap", price=Decimal("50"), stock=1)
     BookFactory(title="Cheap no stock", price=Decimal("60"), stock=0)
     BookFactory(title="Expensive", price=Decimal("900"), stock=1)
-    response = client.get(
-        reverse("catalog:book_list"), {"max_price": "100", "in_stock": "1"}
-    )
+    response = client.get(reverse("catalog:book_list"), {"max_price": "100", "in_stock": "1"})
     assert titles(response) == ["Cheap"]
 
 

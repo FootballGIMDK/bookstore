@@ -2,6 +2,7 @@ x-django: &django
   build: .
   env_file: .env
   environment:
+    DJANGO_SETTINGS_MODULE: config.settings.development
     POSTGRES_HOST: db
     REDIS_URL: redis://redis:6379/0
     CELERY_BROKER_URL: redis://redis:6379/1
@@ -43,6 +44,7 @@ services:
   web:
     <<: *django
     environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
       POSTGRES_HOST: db
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/1

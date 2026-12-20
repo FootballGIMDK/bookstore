@@ -1,6 +1,10 @@
+![CI](https://github.com/FootballGIMDK/bookstore/actions/workflows/django.yml/badge.svg)
+
 # Bookstore
 
 Інтернет магазин книг на Django
+
+Сайт: https://bookstore-0u2d.onrender.com
 
 ## Запуск
 

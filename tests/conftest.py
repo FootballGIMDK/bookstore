@@ -34,8 +34,9 @@ def category():
 
 @pytest.fixture
 def book(category):
-    return BookFactory(title="Fluent Python", author="Luciano Ramalho", price="1000.00", stock=5,
-                       category=category)
+    return BookFactory(
+        title="Fluent Python", author="Luciano Ramalho", price="1000.00", stock=5, category=category
+    )
 
 
 @pytest.fixture
