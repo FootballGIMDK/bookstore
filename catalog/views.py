@@ -5,11 +5,13 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import Q
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.utils.translation import gettext as _
 
 from .forms import BookForm
 from .models import Book, Category
 
 logger = logging.getLogger("catalog")
+
 
 class BookListView(ListView):
     model = Book
@@ -78,7 +80,7 @@ class BookCreateView(PermissionRequiredMixin, CreateView):
     def form_valid(self, form):
         response = super().form_valid(form)
         logger.info("Book %s created by %s", self.object.pk, self.request.user)
-        messages.success(self.request, "Book was added")
+        messages.success(self.request, _("Book was added"))
         return response
 
 
@@ -90,7 +92,7 @@ class BookUpdateView(PermissionRequiredMixin, UpdateView):
 
     def form_valid(self, form):
         logger.info("Book %s updated by %s", self.object.pk, self.request.user)
-        messages.success(self.request, "Book was updated")
+        messages.success(self.request, _("Book was updated"))
         return super().form_valid(form)
 
 
@@ -102,5 +104,5 @@ class BookDeleteView(PermissionRequiredMixin, DeleteView):
 
     def form_valid(self, form):
         logger.warning("Book %s deleted by %s", self.object.pk, self.request.user)
-        messages.success(self.request, "Book was deleted")
+        messages.success(self.request, _("Book was deleted"))
         return super().form_valid(form)

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Statistics" %} - Bookstore{% endblock %}
+
+{% block content %}
+<h2>{% translate "Statistics" %}</h2>
+<div class="row mb-4">
+    <div class="col-md-3"><div class="card card-body"><small>{% translate "Books" %}</small><h3>{{ books_count }}</h3></div></div>
+    <div class="col-md-3"><div class="card card-body"><small>{% translate "In stock" %}</small><h3>{{ in_stock_count }}</h3></div></div>
+    <div class="col-md-3"><div class="card card-body"><small>{% translate "Average price" %}</small><h3>{{ prices.avg_price|floatformat:2 }}</h3></div></div>
+    <div class="col-md-3"><div class="card card-body"><small>{% translate "Total stock" %}</small><h3>{{ prices.total_stock|default:0 }}</h3></div></div>
+</div>
+<p>{% translate "Price from / to" %}: {{ prices.min_price|default:"-" }} - {{ prices.max_price|default:"-" }} {% translate "UAH" %}</p>
+
+<h4>{% translate "Categories" %}</h4>
+<table class="table">
+    <thead><tr><th>{% translate "Category" %}</th><th>{% translate "Books" %}</th></tr></thead>
+    <tbody>
+    {% for category in categories %}
+        <tr><td><a href="{% url 'catalog:book_list' %}?category={{ category.slug }}">{{ category.name }}</a></td><td>{{ category.books_count }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}{{ book.title }} - Bookstore{% endblock %}
 
 {% block content %}
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{% url 'catalog:book_list' %}">Books</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'catalog:book_list' %}">{% translate "Books" %}</a></li>
         {% if book.category %}
             <li class="breadcrumb-item"><a href="{% url 'catalog:book_list' %}?category={{ book.category.slug }}">{{ book.category }}</a></li>
         {% endif %}
@@ -18,32 +19,32 @@
         <h2>{{ book.title }}</h2>
         <p class="text-muted">{{ book.author }}</p>
         <p>{{ book.description|linebreaksbr }}</p>
-        <p class="fs-4"><strong>{{ book.price }} грн</strong></p>
+        <p class="fs-4"><strong>{{ book.price }} {% translate "UAH" %}</strong></p>
         {% if book.in_stock %}
-            <p class="text-success">In stock: {{ book.stock }}</p>
+            <p class="text-success">{% translate "In stock" %}: {{ book.stock }}</p>
             <form action="{% url 'cart:add' book.id %}" method="post" class="d-flex gap-2 mb-3" style="max-width: 260px">
                 {% csrf_token %}
                 <input type="number" name="quantity" value="1" min="1" max="{{ book.stock }}" class="form-control">
-                <button type="submit" class="btn btn-success text-nowrap">Add to cart</button>
+                <button type="submit" class="btn btn-success text-nowrap">{% translate "Add to cart" %}</button>
             </form>
         {% else %}
-            <p class="text-danger">Out of stock</p>
+            <p class="text-danger">{% translate "Out of stock" %}</p>
         {% endif %}
 
         {% if perms.catalog.change_book %}
-            <a href="{% url 'catalog:book_update' book.pk %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'catalog:book_update' book.pk %}" class="btn btn-warning">{% translate "Edit" %}</a>
         {% endif %}
         {% if perms.catalog.delete_book %}
-            <a href="{% url 'catalog:book_delete' book.pk %}" class="btn btn-danger">Delete</a>
+            <a href="{% url 'catalog:book_delete' book.pk %}" class="btn btn-danger">{% translate "Delete" %}</a>
         {% endif %}
     </div>
 </div>
 
 {% if same_category %}
-    <h4>Same category</h4>
+    <h4>{% translate "Same category" %}</h4>
     <ul>
         {% for other in same_category %}
-            <li><a href="{{ other.get_absolute_url }}">{{ other.title }}</a> - {{ other.price }} грн</li>
+            <li><a href="{{ other.get_absolute_url }}">{{ other.title }}</a> - {{ other.price }} {% translate "UAH" %}</li>
         {% endfor %}
     </ul>
 {% endif %}

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Checkout - Bookstore{% endblock %}
+{% block title %}{% translate "Checkout" %} - Bookstore{% endblock %}
 
 {% block content %}
-<h2>Checkout</h2>
+<h2>{% translate "Checkout" %}</h2>
 <div class="row">
     <div class="col-md-7">
         <form method="post">
@@ -17,21 +18,21 @@
                     {% endfor %}
                 </div>
             {% endfor %}
-            <button type="submit" class="btn btn-success">Place order</button>
+            <button type="submit" class="btn btn-success">{% translate "Place order" %}</button>
         </form>
     </div>
     <div class="col-md-5">
         <div class="card">
-            <div class="card-header">Your order</div>
+            <div class="card-header">{% translate "Your order" %}</div>
             <ul class="list-group list-group-flush">
                 {% for item in cart %}
                     <li class="list-group-item d-flex justify-content-between">
                         <span>{{ item.book.title }} x {{ item.quantity }}</span>
-                        <span>{{ item.total_price }} грн</span>
+                        <span>{{ item.total_price }} {% translate "UAH" %}</span>
                     </li>
                 {% endfor %}
                 <li class="list-group-item d-flex justify-content-between">
-                    <strong>Total</strong><strong>{{ cart.get_total_price }} грн</strong>
+                    <strong>{% translate "Total" %}</strong><strong>{{ cart.get_total_price }} {% translate "UAH" %}</strong>
                 </li>
             </ul>
         </div>

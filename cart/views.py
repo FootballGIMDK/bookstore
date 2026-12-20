@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
+from django.utils.translation import gettext as _
 
 from catalog.models import Book
 
@@ -18,7 +19,7 @@ def cart_add(request, book_id):
     book = get_object_or_404(Book, id=book_id)
 
     if not book.in_stock:
-        messages.error(request, "This book is out of stock")
+        messages.error(request, _("This book is out of stock"))
         return redirect(book.get_absolute_url())
 
     try:
@@ -29,7 +30,7 @@ def cart_add(request, book_id):
 
     cart.add(book, quantity=quantity, override_quantity=override)
     if not override:
-        messages.success(request, f'"{book.title}" added to cart')
+        messages.success(request, _('"%(title)s" added to cart') % {"title": book.title})
     return redirect("cart:detail")
 
 

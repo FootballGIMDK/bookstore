@@ -1,6 +1,7 @@
-{% load static %}
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,32 +18,45 @@
         </button>
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link" href="{% url 'catalog:book_list' %}">Books</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'catalog:book_list' %}">{% translate "Books" %}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'catalog:stats' %}">{% translate "Statistics" %}</a></li>
                 {% if perms.catalog.add_book %}
-                    <li class="nav-item"><a class="nav-link" href="{% url 'catalog:book_create' %}">Add book</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'catalog:book_create' %}">{% translate "Add book" %}</a></li>
                 {% endif %}
             </ul>
             <form class="d-flex me-3" action="{% url 'catalog:book_list' %}" method="get">
-                <input class="form-control me-2" type="search" name="q" placeholder="Search" value="{{ request.GET.q }}">
-                <button class="btn btn-outline-light" type="submit">Search</button>
+                <input class="form-control me-2" type="search" name="q" placeholder="{% translate 'Search' %}" value="{{ request.GET.q }}">
+                <button class="btn btn-outline-light" type="submit">{% translate "Search" %}</button>
             </form>
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'cart:detail' %}">Cart <span class="badge bg-success">{{ cart|length }}</span></a>
+                    <a class="nav-link" href="{% url 'cart:detail' %}">{% translate "Cart" %} <span class="badge bg-success">{{ cart|length }}</span></a>
                 </li>
                 {% if user.is_authenticated %}
-                    <li class="nav-item"><a class="nav-link" href="{% url 'orders:my_orders' %}">My orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'orders:my_orders' %}">{% translate "My orders" %}</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'users:profile' %}">{{ user.username }}</a></li>
                     <li class="nav-item">
                         <form action="{% url 'users:logout' %}" method="post">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-link nav-link">Logout</button>
+                            <button type="submit" class="btn btn-link nav-link">{% translate "Logout" %}</button>
                         </form>
                     </li>
                 {% else %}
-                    <li class="nav-item"><a class="nav-link" href="{% url 'users:login' %}">Login</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{% url 'users:register' %}">Register</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'users:login' %}">{% translate "Login" %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'users:register' %}">{% translate "Register" %}</a></li>
                 {% endif %}
+                <li class="nav-item ms-2">
+                    <form action="{% url 'set_language' %}" method="post" class="d-flex">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <select name="language" class="form-select form-select-sm" onchange="this.form.submit()">
+                            {% get_available_languages as LANGUAGES %}
+                            {% for code, name in LANGUAGES %}
+                                <option value="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>{{ code|upper }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </li>
             </ul>
         </div>
     </div>

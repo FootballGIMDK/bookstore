@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from .models import Book
 
@@ -22,5 +23,5 @@ class BookForm(forms.ModelForm):
     def clean_price(self):
         price = self.cleaned_data["price"]
         if price <= 0:
-            raise forms.ValidationError("Price must be greater than 0")
+            raise forms.ValidationError(_("Price must be greater than 0"))
         return price

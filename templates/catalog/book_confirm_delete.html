@@ -1,13 +1,14 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Delete book - Bookstore{% endblock %}
+{% block title %}{% translate "Delete book" %} - Bookstore{% endblock %}
 
 {% block content %}
-<h2>Delete book</h2>
-<p>Are you sure you want to delete "{{ object.title }}"?</p>
+<h2>{% translate "Delete book" %}</h2>
+<p>{% blocktranslate with title=object.title %}Are you sure you want to delete "{{ title }}"?{% endblocktranslate %}</p>
 <form method="post">
     {% csrf_token %}
-    <button type="submit" class="btn btn-danger">Yes, delete</button>
-    <a href="{{ object.get_absolute_url }}" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-danger">{% translate "Yes, delete" %}</button>
+    <a href="{{ object.get_absolute_url }}" class="btn btn-secondary">{% translate "Cancel" %}</a>
 </form>
 {% endblock %}
