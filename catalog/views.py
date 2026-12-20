@@ -1,4 +1,7 @@
+import logging
+
 from django.contrib import messages
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import Q
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
@@ -6,6 +9,7 @@ from django.views.generic import CreateView, DeleteView, DetailView, ListView, U
 from .forms import BookForm
 from .models import Book, Category
 
+logger = logging.getLogger("catalog")
 
 class BookListView(ListView):
     model = Book
@@ -65,31 +69,38 @@ class BookDetailView(DetailView):
         return context
 
 
-class BookCreateView(CreateView):
+class BookCreateView(PermissionRequiredMixin, CreateView):
     model = Book
     form_class = BookForm
     template_name = "catalog/book_form.html"
+    permission_required = "catalog.add_book"
 
     def form_valid(self, form):
+        response = super().form_valid(form)
+        logger.info("Book %s created by %s", self.object.pk, self.request.user)
         messages.success(self.request, "Book was added")
-        return super().form_valid(form)
+        return response
 
 
-class BookUpdateView(UpdateView):
+class BookUpdateView(PermissionRequiredMixin, UpdateView):
     model = Book
     form_class = BookForm
     template_name = "catalog/book_form.html"
+    permission_required = "catalog.change_book"
 
     def form_valid(self, form):
+        logger.info("Book %s updated by %s", self.object.pk, self.request.user)
         messages.success(self.request, "Book was updated")
         return super().form_valid(form)
 
 
-class BookDeleteView(DeleteView):
+class BookDeleteView(PermissionRequiredMixin, DeleteView):
     model = Book
     template_name = "catalog/book_confirm_delete.html"
     success_url = reverse_lazy("catalog:book_list")
+    permission_required = "catalog.delete_book"
 
     def form_valid(self, form):
+        logger.warning("Book %s deleted by %s", self.object.pk, self.request.user)
         messages.success(self.request, "Book was deleted")
         return super().form_valid(form)
