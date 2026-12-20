@@ -8,9 +8,19 @@
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+cp .env.example .env
 python manage.py migrate
 python manage.py fill_books
 python manage.py create_groups
 python manage.py createsuperuser
 python manage.py runserver
 ```
+
+## Docker
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+Сайт на http://localhost:8000

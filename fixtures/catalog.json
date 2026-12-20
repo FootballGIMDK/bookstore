@@ -1,0 +1,203 @@
+[
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Fiction",
+    "slug": "fiction"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Programming",
+    "slug": "programming"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 3,
+  "fields": {
+    "name": "History",
+    "slug": "history"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 4,
+  "fields": {
+    "name": "Kids",
+    "slug": "kids"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 1,
+  "fields": {
+    "title": "Кобзар",
+    "author": "Тарас Шевченко",
+    "price": "250.00",
+    "description": "Кобзар - книга автора Тарас Шевченко.",
+    "stock": 12,
+    "category": 1,
+    "created_at": "2026-12-20T10:39:34.144Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 2,
+  "fields": {
+    "title": "Тіні забутих предків",
+    "author": "Михайло Коцюбинський",
+    "price": "180.00",
+    "description": "Тіні забутих предків - книга автора Михайло Коцюбинський.",
+    "stock": 7,
+    "category": 1,
+    "created_at": "2026-12-20T10:39:34.145Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 3,
+  "fields": {
+    "title": "Intermezzo",
+    "author": "Михайло Коцюбинський",
+    "price": "120.00",
+    "description": "Intermezzo - книга автора Михайло Коцюбинський.",
+    "stock": 0,
+    "category": 1,
+    "created_at": "2026-12-20T10:39:34.146Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 4,
+  "fields": {
+    "title": "Лісова пісня",
+    "author": "Леся Українка",
+    "price": "200.00",
+    "description": "Лісова пісня - книга автора Леся Українка.",
+    "stock": 5,
+    "category": 1,
+    "created_at": "2026-12-20T10:39:34.146Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 5,
+  "fields": {
+    "title": "1984",
+    "author": "George Orwell",
+    "price": "320.00",
+    "description": "1984 - книга автора George Orwell.",
+    "stock": 9,
+    "category": 1,
+    "created_at": "2026-12-20T10:39:34.147Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 6,
+  "fields": {
+    "title": "Python Crash Course",
+    "author": "Eric Matthes",
+    "price": "950.00",
+    "description": "Python Crash Course - книга автора Eric Matthes.",
+    "stock": 4,
+    "category": 2,
+    "created_at": "2026-12-20T10:39:34.148Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 7,
+  "fields": {
+    "title": "Fluent Python",
+    "author": "Luciano Ramalho",
+    "price": "1450.00",
+    "description": "Fluent Python - книга автора Luciano Ramalho.",
+    "stock": 2,
+    "category": 2,
+    "created_at": "2026-12-20T10:39:34.148Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 8,
+  "fields": {
+    "title": "Two Scoops of Django",
+    "author": "Daniel Feldroy",
+    "price": "1200.00",
+    "description": "Two Scoops of Django - книга автора Daniel Feldroy.",
+    "stock": 3,
+    "category": 2,
+    "created_at": "2026-12-20T10:39:34.149Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 9,
+  "fields": {
+    "title": "Clean Code",
+    "author": "Robert Martin",
+    "price": "890.00",
+    "description": "Clean Code - книга автора Robert Martin.",
+    "stock": 0,
+    "category": 2,
+    "created_at": "2026-12-20T10:39:34.149Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 10,
+  "fields": {
+    "title": "Брама Європи",
+    "author": "Сергій Плохій",
+    "price": "420.00",
+    "description": "Брама Європи - книга автора Сергій Плохій.",
+    "stock": 6,
+    "category": 3,
+    "created_at": "2026-12-20T10:39:34.150Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 11,
+  "fields": {
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "price": "510.00",
+    "description": "Sapiens - книга автора Yuval Noah Harari.",
+    "stock": 8,
+    "category": 3,
+    "created_at": "2026-12-20T10:39:34.151Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 12,
+  "fields": {
+    "title": "Гаррі Поттер і філософський камінь",
+    "author": "J. K. Rowling",
+    "price": "390.00",
+    "description": "Гаррі Поттер і філософський камінь - книга автора J. K. Rowling.",
+    "stock": 15,
+    "category": 4,
+    "created_at": "2026-12-20T10:39:34.151Z"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 13,
+  "fields": {
+    "title": "Маленький принц",
+    "author": "Антуан де Сент-Екзюпері",
+    "price": "160.00",
+    "description": "Маленький принц - книга автора Антуан де Сент-Екзюпері.",
+    "stock": 10,
+    "category": 4,
+    "created_at": "2026-12-20T10:39:34.152Z"
+  }
+}
+]
