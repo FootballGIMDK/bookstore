@@ -15,7 +15,11 @@ import sys
 from datetime import timedelta
 from pathlib import Path
 
+import sentry_sdk
+from celery.schedules import crontab
 from dotenv import load_dotenv
+from sentry_sdk.integrations.celery import CeleryIntegration
+from sentry_sdk.integrations.django import DjangoIntegration
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -200,6 +204,42 @@ AUTH_USER_MODEL = 'users.User'
 LOGIN_URL = 'users:login'
 LOGIN_REDIRECT_URL = 'catalog:book_list'
 LOGOUT_REDIRECT_URL = 'catalog:book_list'
+
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+ADMINS = [('Admin', os.getenv('ADMIN_EMAIL', 'admin@bookstore.local'))]
+
+# Celery
+CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL', REDIS_URL or 'redis://localhost:6379/1')
+CELERY_RESULT_BACKEND = CELERY_BROKER_URL
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_TASK_SERIALIZER = 'json'
+# без redis (або в тестах) задачі виконуються одразу, без воркера
+CELERY_TASK_ALWAYS_EAGER = TESTING or not REDIS_URL
+CELERY_TASK_EAGER_PROPAGATES = TESTING
+
+CELERY_BEAT_SCHEDULE = {
+    'daily-sales-report': {
+        'task': 'orders.tasks.generate_sales_report',
+        'schedule': crontab(hour=8, minute=0),
+    },
+    'clear-expired-sessions': {
+        'task': 'users.tasks.clear_expired_sessions',
+        'schedule': crontab(hour=3, minute=0),
+    },
+}
+
+# Sentry (тільки якщо задано SENTRY_DSN)
+SENTRY_DSN = os.getenv('SENTRY_DSN')
+if SENTRY_DSN:
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        integrations=[DjangoIntegration(), CeleryIntegration()],
+        traces_sample_rate=float(os.getenv('SENTRY_TRACES_SAMPLE_RATE', '0.1')),
+        send_default_pii=False,
+        environment=os.getenv('SENTRY_ENVIRONMENT', 'development'),
+    )
 
 # REST API
 REST_FRAMEWORK = {

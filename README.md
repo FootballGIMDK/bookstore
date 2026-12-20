@@ -43,6 +43,7 @@ docker compose up -d --build
 ```
 
 Сайт на http://localhost:8000 (інший порт: `WEB_PORT=8010 docker compose up -d`).
+З ДЗ 31 сайт відкривається через nginx.
 
 Перенесення даних з SQLite в PostgreSQL:
 
@@ -123,6 +124,32 @@ python manage.py compilemessages --ignore=.venv
 ```bash
 curl -X POST localhost:8000/api/v1/token/ -d "username=admin&password=..."
 curl localhost:8000/api/v1/orders/ -H "Authorization: Bearer <access>"
+```
+
+## ДЗ 31. Backend Production Stack: Redis + Celery + Nginx + Gunicorn + Sentry
+
+- **Redis кеш** (`catalog/cache.py`):
+  - view cache (`cache_page`) для `/api/search/` (1 хв) і списків книг і категорій в API (5 хв)
+  - template fragment cache для карток книг у списку (`{% cache %}`, ключ - книга + мова)
+  - low-level cache для сторінки книги (`get_book_cached`)
+- **інвалідація кешу через signals** (`catalog/signals.py`): при зміні або видаленні книги
+  чиститься її кеш і картка, при зміні категорії - картки всіх її книг
+- **Celery** з Redis broker (`config/celery.py`), задачі:
+  - `orders.tasks.send_order_email_task` - лист після замовлення (у фоні, 3 повторні спроби)
+  - `orders.tasks.generate_sales_report` - CSV звіт продажів у `media/reports/` і лист адмінам
+  - `users.tasks.clear_expired_sessions` - чистка прострочених сесій
+- **Celery Beat**: звіт щодня о 8:00, чистка сесій щодня о 3:00 (`CELERY_BEAT_SCHEDULE`)
+- **NGINX** як reverse proxy (`nginx/nginx.conf`), статику і медіа віддає nginx
+- **Gunicorn** замість `runserver`
+- **Sentry** (`sentry-sdk`, інтеграції Django і Celery), вмикається змінною `SENTRY_DSN`
+- `docker-compose.yml`: `web`, `db`, `redis`, `celery`, `celery-beat`, `nginx`
+- без Redis (локально і в тестах) задачі Celery виконуються одразу (`CELERY_TASK_ALWAYS_EAGER`)
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+# сайт через nginx: http://localhost:8000
+docker compose logs -f celery
 ```
 
 

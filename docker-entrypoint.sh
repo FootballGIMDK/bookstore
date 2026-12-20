@@ -7,8 +7,11 @@ until python -c "import psycopg, os; psycopg.connect(host=os.environ['POSTGRES_H
 done
 echo "Postgres is ready"
 
-python manage.py migrate --noinput
-python manage.py create_groups
-python manage.py collectstatic --noinput
+# міграції робить тільки web, щоб celery контейнери не запускали їх одночасно
+if [ "$RUN_MIGRATIONS" = "1" ]; then
+    python manage.py migrate --noinput
+    python manage.py create_groups
+    python manage.py collectstatic --noinput
+fi
 
 exec "$@"

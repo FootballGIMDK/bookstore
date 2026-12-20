@@ -1,9 +1,18 @@
 import pytest
+from django.core.cache import cache
 from django.test import Client
 
 from .factories import BookFactory, CategoryFactory, ManagerFactory, UserFactory
 
 PASSWORD = "Test-pass-123"
+
+
+@pytest.fixture(autouse=True)
+def clear_cache():
+    # кеш (redis/locmem) не відкочується разом з БД, тому чистимо перед кожним тестом
+    cache.clear()
+    yield
+    cache.clear()
 
 
 @pytest.fixture(autouse=True)

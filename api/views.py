@@ -1,4 +1,8 @@
+import logging
+
 from django.db.models import Count
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import extend_schema
 from rest_framework import filters, mixins, status, viewsets
@@ -9,7 +13,8 @@ from rest_framework.response import Response
 from cart.models import CartItem
 from catalog.models import Book, Category
 from orders.models import Order
-from orders.services import NotEnoughStock, create_order, send_order_created_email
+from orders.services import NotEnoughStock, create_order
+from orders.tasks import send_order_email_task
 
 from .filters import BookFilter, OrderFilter
 from .permissions import IsAdminOrReadOnly, IsOwnerOrReadOnly
@@ -23,7 +28,14 @@ from .serializers import (
     OrderStatusSerializer,
 )
 
+logger = logging.getLogger("orders")
 
+
+# view cache: список категорій і книг однаковий для всіх, кешуємо на 5 хвилин
+API_LIST_CACHE = 60 * 5
+
+
+@method_decorator(cache_page(API_LIST_CACHE), name="list")
 class CategoryViewSet(viewsets.ModelViewSet):
     """Категорії. Читати можуть всі, змінювати - адмін."""
 
@@ -39,6 +51,7 @@ class CategoryViewSet(viewsets.ModelViewSet):
         return CategorySerializer
 
 
+@method_decorator(cache_page(API_LIST_CACHE), name="list")
 class BookViewSet(viewsets.ModelViewSet):
     """Книги з фільтрами, пошуком і сортуванням. Змінювати - адмін."""
 
@@ -152,7 +165,7 @@ class CartViewSet(viewsets.ModelViewSet):
 
         self.get_queryset().delete()
         try:
-            send_order_created_email(order)
+            send_order_email_task.delay(order.id)
         except Exception:  # лист не повинен ламати замовлення
-            pass
+            logger.exception("Could not send email for order %s", order.id)
         return Response(OrderSerializer(order).data, status=status.HTTP_201_CREATED)

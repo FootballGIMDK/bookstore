@@ -4,10 +4,12 @@ from decimal import Decimal, InvalidOperation
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import Q
+from django.http import Http404
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 from django.utils.translation import gettext as _
 
+from .cache import get_book_cached
 from .forms import BookForm
 from .models import Book, Category
 
@@ -79,6 +81,13 @@ class BookDetailView(DetailView):
     model = Book
     template_name = "catalog/book_detail.html"
     context_object_name = "book"
+
+    def get_object(self, queryset=None):
+        # книга береться з Redis кешу, в БД йдемо тільки якщо її там немає
+        book = get_book_cached(self.kwargs["pk"])
+        if book is None:
+            raise Http404("Book not found")
+        return book
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
